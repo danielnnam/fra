@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Framelapay · Global Money Transfers & Crypto Made Simple</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .gold-text { color: #d4af37; }
+        .navy-bg { background-color: #0b1a33; }
+        .btn-gold { background: #d4af37; color: #0b1a33; }
+        .btn-gold:hover { background: #c4a030; }
+        .btn-outline-gold { border: 1.5px solid #d4af37; color: #d4af37; }
+        .btn-outline-gold:hover { background: #d4af37; color: #0b1a33; }
+        .section-pad { padding: 4rem 1.5rem; }
+        @media (min-width: 640px) { .section-pad { padding: 5rem 2rem; } }
+        @media (min-width: 1024px) { .section-pad { padding: 6rem 4rem; } }
+        .gold-underline::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: #d4af37;
+            margin: 0.5rem auto 0;
+            border-radius: 4px;
+        }
+        .card-hover { transition: all 0.25s ease; }
+        .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 30px -10px rgba(11, 26, 51, 0.15); }
+        .testimonial-card { background: #f8faff; border-left: 4px solid #d4af37; }
+        .icon-circle { background: rgba(212, 175, 55, 0.08); width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; border-radius: 999px; }
+        .step-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.3s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-8px);
+            border-color: #d4af37;
+            box-shadow: 0 20px 40px -12px rgba(212, 175, 55, 0.2);
+        }
+        .step-number {
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .connector-line {
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, #d4af37, rgba(212, 175, 55, 0.1));
+            margin: 0 auto;
+        }
+        @media (min-width: 768px) {
+            .connector-line { width: 40px; height: 2px; background: linear-gradient(to right, #d4af37, rgba(212, 175, 55, 0.1)); }
+        }
+        .footer-heading { color: #d4af37; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; }
+        .footer-link-list a { color: #b9c7db; transition: color 0.2s; font-size: 0.875rem; }
+        .footer-link-list a:hover { color: #d4af37; }
+        .footer-bottom { border-top: 1px solid rgba(212, 175, 55, 0.12); }
+        .nav-white { background-color: #ffffff; }
+        
+        /* Logo styles */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0b1a33;
+            letter-spacing: -0.5px;
+        }
+        .logo-text span { color: #d4af37; }
+        .logo-img {
+            height: 2.5rem;
+            width: auto;
+            display: block;
+        }
+        @media (min-width: 640px) {
+            .logo-img { height: 3rem; }
+            .logo-text { font-size: 1.8rem; }
+        }
+        
+        /* Hide toggle content initially */
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="bg-white text-[#0b1a33] antialiased">
+
+<!-- ====== HEADER / NAV ====== -->
+<header class="sticky top-0 z-50 nav-white border-b border-gray-100/70 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 py-3 md:py-4">
+        <!-- Logo -->
+        <a href="#" class="logo-container">
+            <!-- REPLACE THIS IMG SRC WITH YOUR ACTUAL LOGO: -->
+            <!-- <img src="{% static 'images/image-logo.png' %}" alt="FramelaPay Logo" class="logo-img" /> -->
+            
+           <img src="image-logo.png" alt="FramelaPay Logo" class="logo-img" />
+        </a>
+        
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+            <a href="#" class="text-[#0b1a33] hover:text-[#d4af37] transition">Products</a>
+            <a href="#" class="text-[#0b1a33] hover:text-[#d4af37] transition">Solutions</a>
+            <a href="#" class="text-[#0b1a33] hover:text-[#d4af37] transition">Pricing</a>
+            <a href="#" class="text-[#0b1a33] hover:text-[#d4af37] transition">Company</a>
+        </nav>
+        
+        <!-- Right buttons -->
+        <div class="flex items-center space-x-3">
+            <a href="#" class="hidden sm:inline-block text-sm font-medium text-[#0b1a33] hover:text-[#d4af37] transition">Log in</a>
+            <a href="#" class="btn-gold px-5 py-2.5 rounded-xl text-sm font-semibold shadow-md shadow-[#d4af37]/20 transition">Get started</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- ====== HERO ====== -->
+    <section class="relative overflow-hidden section-pad pt-12 md:pt-16 lg:pt-20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="inline-block bg-[#d4af37]/10 text-[#d4af37] text-xs font-semibold px-4 py-1.5 rounded-full mb-4 tracking-wider">
+                    <i class="fas fa-bolt mr-2"></i> Cross‑border & Crypto
+                </span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                    <span class="text-[#0b1a33]">Money moves </span>
+                    <span class="gold-text">instantly</span>
+                    <span class="text-[#0b1a33]"> across borders.</span>
+                </h1>
+                <p class="text-gray-600 text-lg md:text-xl mt-5 max-w-lg leading-relaxed">
+                    Send, receive, buy, and sell crypto globally. Fast transactions, competitive rates, and enterprise-grade security.
+                </p>
+                <div class="flex flex-wrap gap-4 mt-8">
+                    <a href="#" class="btn-gold px-8 py-3.5 rounded-xl font-semibold shadow-xl shadow-[#d4af37]/30 flex items-center gap-2">
+                        <i class="fas fa-rocket"></i> Get Started
+                    </a>
+                    <a href="#" class="btn-outline-gold px-8 py-3.5 rounded-xl font-semibold flex items-center gap-2">
+                        <i class="fas fa-play-circle"></i> How it works
+                    </a>
+                </div>
+                <div class="flex flex-wrap items-center gap-6 mt-10 text-sm text-gray-500">
+                    <span class="flex items-center gap-1"><i class="fas fa-check-circle gold-text"></i> 120+ countries</span>
+                    <span class="flex items-center gap-1"><i class="fas fa-shield-alt gold-text"></i> bank‑grade security</span>
+                    <span class="flex items-center gap-1"><i class="fas fa-clock gold-text"></i> instant settlement</span>
+                </div>
+            </div>
+            <div class="relative flex justify-center lg:justify-end">
+                <div class="w-full max-w-md bg-[#0b1a33] rounded-3xl p-6 shadow-2xl shadow-[#0b1a33]/20 border border-[#d4af37]/20">
+                    <div class="bg-white/5 rounded-2xl p-4 backdrop-blur-sm">
+                        <div class="flex items-center justify-between text-white">
+                            <span class="text-sm font-medium"><i class="fas fa-wallet gold-text mr-2"></i> Multi‑currency</span>
+                            <span class="text-xs bg-[#d4af37]/20 px-3 py-1 rounded-full gold-text">live</span>
+                        </div>
+                        <div class="mt-4 grid grid-cols-4 gap-2 text-center">
+                            <div class="bg-white/10 rounded-xl py-3"><span class="block font-bold text-white">$</span><span class="text-xs text-gray-300">USD</span></div>
+                            <div class="bg-white/10 rounded-xl py-3"><span class="block font-bold text-white">€</span><span class="text-xs text-gray-300">EUR</span></div>
+                            <div class="bg-white/10 rounded-xl py-3"><span class="block font-bold text-white">₿</span><span class="text-xs text-gray-300">BTC</span></div>
+                            <div class="bg-white/10 rounded-xl py-3"><span class="block font-bold text-white">Ξ</span><span class="text-xs text-gray-300">ETH</span></div>
+                        </div>
+                        <div class="mt-4 flex justify-between text-sm text-gray-300 border-t border-white/10 pt-3">
+                            <span>1 BTC → $98,500</span>
+                            <span class="gold-text"><i class="fas fa-arrow-right"></i> 0.5% fee</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between text-white/80 text-xs">
+                        <span><i class="fas fa-lock gold-text mr-1"></i> encrypted</span>
+                        <span class="gold-text font-medium">⚡ instant</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== WHY CHOOSE ====== -->
+    <section class="section-pad bg-[#f9faff]">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-[#0b1a33]">Why Framela<span class="gold-text">Pay</span></h2>
+            <div class="gold-underline"></div>
+            <p class="text-gray-500 max-w-2xl mx-auto mt-3">Built for speed, transparency, and global accessibility.</p>
+        </div>
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+            <div class="bg-white p-6 rounded-2xl shadow-sm card-hover border border-gray-100">
+                <div class="icon-circle"><i class="fas fa-bolt text-xl gold-text"></i></div>
+                <h4 class="font-bold text-lg mt-4">Instant Transfers</h4>
+                <p class="text-sm text-gray-500 mt-1">Move money & crypto in minutes.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm card-hover border border-gray-100">
+                <div class="icon-circle"><i class="fas fa-globe text-xl gold-text"></i></div>
+                <h4 class="font-bold text-lg mt-4">Global Reach</h4>
+                <p class="text-sm text-gray-500 mt-1">120+ countries supported.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm card-hover border border-gray-100">
+                <div class="icon-circle"><i class="fas fa-shield-halved text-xl gold-text"></i></div>
+                <h4 class="font-bold text-lg mt-4">Secure</h4>
+                <p class="text-sm text-gray-500 mt-1">Bank‑grade encryption & compliance.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm card-hover border border-gray-100">
+                <div class="icon-circle"><i class="fas fa-wallet text-xl gold-text"></i></div>
+                <h4 class="font-bold text-lg mt-4">Multi‑Currency</h4>
+                <p class="text-sm text-gray-500 mt-1">Store fiat & crypto effortlessly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== SERVICES ====== -->
+    <section class="section-pad">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-[#0b1a33]">Everything in <span class="gold-text">one platform</span></h2>
+            <div class="gold-underline"></div>
+            <p class="text-gray-500 max-w-2xl mx-auto mt-3">Send, receive, buy, sell, and borrow — all from one place.</p>
+        </div>
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+            <div class="bg-white p-8 rounded-3xl shadow-md border border-gray-100 card-hover">
+                <span class="text-3xl gold-text"><i class="fas fa-globe"></i></span>
+                <h3 class="text-xl font-bold mt-4">Cross‑Border Transfers</h3>
+                <p class="text-sm text-gray-500 mt-2">Send and receive money worldwide instantly at the best rates.</p>
+                <a href="#" class="inline-flex items-center gold-text font-medium mt-4 text-sm hover:underline">Learn More →</a>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow-md border border-gray-100 card-hover">
+                <span class="text-3xl gold-text"><i class="fas fa-bitcoin"></i></span>
+                <h3 class="text-xl font-bold mt-4">Buy & Sell Crypto</h3>
+                <p class="text-sm text-gray-500 mt-2">Buy and sell Bitcoin, Ethereum, USDT, and more with fiat currency.</p>
+                <a href="#" class="inline-flex items-center gold-text font-medium mt-4 text-sm hover:underline">Learn More →</a>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow-md border border-gray-100 card-hover">
+                <span class="text-3xl gold-text"><i class="fas fa-hand-holding-dollar"></i></span>
+                <h3 class="text-xl font-bold mt-4">Lending</h3>
+                <p class="text-sm text-gray-500 mt-2">Access quick loans with flexible terms to grow your business.</p>
+                <a href="#" class="inline-flex items-center gold-text font-medium mt-4 text-sm hover:underline">Learn More →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== BUY & SELL CRYPTO ====== -->
+    <section class="section-pad bg-[#f9faff]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#0b1a33]">Crypto <span class="gold-text">Made Simple</span></h2>
+                <div class="gold-underline"></div>
+                <p class="text-gray-500 max-w-2xl mx-auto mt-3">Buy and sell crypto in 3 simple steps. Transparent, fast, and secure.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Buy Crypto -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-2xl gold-text"><i class="fas fa-arrow-down"></i></span>
+                        <h3 class="text-2xl font-bold">Buy Crypto</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6">Buy Bitcoin, Ethereum, USDT, and more with your local currency.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3 p-3 bg-[#f9faff] rounded-xl">
+                            <span class="gold-text font-bold text-sm mt-0.5">1</span>
+                            <div>
+                                <p class="font-semibold text-sm">Send Payment</p>
+                                <p class="text-xs text-gray-500">Transfer funds to our secure account.</p>
+                                <button onclick="toggleBankDetails('buy')" class="text-gold text-xs font-medium hover:underline mt-1">
+                                    <i class="fas fa-eye"></i> Show account details
+                                </button>
+                                <div id="buyBankDetails" class="hidden mt-2 p-3 bg-white border border-gray-200 rounded-lg text-xs">
+                                    <p><strong>Bank:</strong> Global Bank</p>
+                                    <p><strong>Account:</strong> FramelaPay Ltd</p>
+                                    <p><strong>Number:</strong> •••• •••• •••• 1234</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3 p-3 bg-[#f9faff] rounded-xl">
+                            <span class="gold-text font-bold text-sm mt-0.5">2</span>
+                            <div>
+                                <p class="font-semibold text-sm">Get Credited</p>
+                                <p class="text-xs text-gray-500">We credit your wallet instantly upon confirmation.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3 p-3 bg-[#f9faff] rounded-xl">
+                            <span class="gold-text font-bold text-sm mt-0.5">3</span>
+                            <div>
+                                <p class="font-semibold text-sm">Receive Crypto</p>
+                                <p class="text-xs text-gray-500">Your crypto is ready — hold, send, or sell anytime.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="btn-gold w-full text-center px-6 py-3 rounded-xl font-semibold shadow-md shadow-[#d4af37]/20 transition inline-block mt-6">
+                        <i class="fas fa-arrow-down"></i> Buy Crypto
+                    </a>
+                </div>
+                
+                <!-- Sell Crypto -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-2xl gold-text"><i class="fas fa-arrow-up"></i></span>
+                        <h3 class="text-2xl font-bold">Sell Crypto</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6">Sell your crypto and receive fiat currency in your bank account.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3 p-3 bg-[#f9faff] rounded-xl">
+                            <span class="gold-text font-bold text-sm mt-0.5">1</span>
+                            <div>
+                                <p class="font-semibold text-sm">Send Crypto</p>
+                                <p class="text-xs text-gray-500">Transfer crypto to our secure wallet.</p>
+                                <button onclick="toggleBankDetails('sell')" class="text-gold text-xs font-medium hover:underline mt-1">
+                                    <i class="fas fa-eye"></i> Show wallet address
+                                </button>
+                                <div id="sellBankDetails" class="hidden mt-2 p-3 bg-white border border-gray-200 rounded-lg text-xs">
+                                    <p><strong>BTC:</strong> 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</p>
+                                    <p><strong>ETH:</strong> 0x742d35Cc6634C0532925a3b844Bc454e4438f44e</p>
+                                    <p><strong>USDT:</strong> 0x742d35Cc6634C0532925a3b844Bc454e4438f44e</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3 p-3 bg-[#f9faff] rounded-xl">
+                            <span class="gold-text font-bold text-sm mt-0.5">2</span>
+                            <div>
+                                <p class="font-semibold text-sm">We Process</p>
+                                <p class="text-xs text-gray-500">We convert at the best market rate.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3 p-3 bg-[#f9faff] rounded-xl">
+                            <span class="gold-text font-bold text-sm mt-0.5">3</span>
+                            <div>
+                                <p class="font-semibold text-sm">Receive Payment</p>
+                                <p class="text-xs text-gray-500">Funds sent to your bank account instantly.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="btn-gold w-full text-center px-6 py-3 rounded-xl font-semibold shadow-md shadow-[#d4af37]/20 transition inline-block mt-6">
+                        <i class="fas fa-arrow-up"></i> Sell Crypto
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== LENDING ====== -->
+    <section class="section-pad">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#0b1a33]">Lending <span class="gold-text">Solutions</span></h2>
+                <div class="gold-underline"></div>
+                <p class="text-gray-500 max-w-2xl mx-auto mt-3">Flexible loans for businesses and individuals.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-8 rounded-3xl shadow-md border border-gray-100 card-hover">
+                    <div class="w-14 h-14 rounded-full bg-[#d4af37]/10 flex items-center justify-center mb-4">
+                        <span class="text-2xl gold-text">🏢</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Business Loans</h3>
+                    <p class="text-sm text-gray-500">Grow your business with flexible financing options.</p>
+                    <ul class="mt-4 space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center gap-2"><span class="gold-text">✓</span> $5,000 - $500,000</li>
+                        <li class="flex items-center gap-2"><span class="gold-text">✓</span> 3 - 24 month terms</li>
+                        <li class="flex items-center gap-2"><span class="gold-text">✓</span> Competitive rates</li>
+                    </ul>
+                    <a href="#" class="inline-flex items-center gold-text font-medium mt-4 text-sm hover:underline">Learn More →</a>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-md border border-gray-100 card-hover">
+                    <div class="w-14 h-14 rounded-full bg-[#d4af37]/10 flex items-center justify-center mb-4">
+                        <span class="text-2xl gold-text">👤</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Personal Loans</h3>
+                    <p class="text-sm text-gray-500">Achieve your goals with fast, flexible personal loans.</p>
+                    <ul class="mt-4 space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center gap-2"><span class="gold-text">✓</span> $500 - $50,000</li>
+                        <li class="flex items-center gap-2"><span class="gold-text">✓</span> 1 - 12 month terms</li>
+                        <li class="flex items-center gap-2"><span class="gold-text">✓</span> Quick approval</li>
+                    </ul>
+                    <a href="#" class="inline-flex items-center gold-text font-medium mt-4 text-sm hover:underline">Learn More →</a>
+                </div>
+                
+                <div class="bg-gradient-to-br from-[#0b1a33] to-[#1a2d4a] p-8 rounded-3xl shadow-md text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#d4af37]/5 rounded-full blur-2xl"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 rounded-full bg-[#d4af37]/20 flex items-center justify-center mb-4">
+                            <span class="text-2xl">🚀</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">More Coming</h3>
+                        <p class="text-white/60 text-sm">New lending products launching soon.</p>
+                        <div class="mt-4 flex items-center gap-2">
+                            <div class="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-[#d4af37] rounded-full" style="width: 75%;"></div>
+                            </div>
+                            <span class="text-xs gold-text">75%</span>
+                        </div>
+                        <button class="mt-4 px-4 py-2 border border-[#d4af37]/30 text-[#d4af37] rounded-xl text-xs font-medium hover:bg-[#d4af37] hover:text-[#0b1a33] transition">
+                            <i class="fas fa-bell"></i> Notify Me
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== HOW IT WORKS ====== -->
+    <section class="section-pad navy-bg text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-[#d4af37]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block text-gold text-xs font-semibold uppercase tracking-[0.2em] bg-[#d4af37]/10 px-4 py-1.5 rounded-full">
+                    <i class="fas fa-bolt mr-2"></i> How It Works
+                </span>
+                <h2 class="font-extrabold text-3xl md:text-4xl text-white mt-4">
+                    Simple process, <span class="gold-text">powerful results.</span>
+                </h2>
+                <p class="text-white/40 text-sm mt-3 max-w-xl mx-auto">
+                    Complete your transaction in 3 simple steps. Fast, secure, and reliable.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+                <div class="step-card rounded-2xl p-8 text-center">
+                    <div class="step-number w-16 h-16 rounded-full text-gold text-2xl font-bold flex items-center justify-center mx-auto mb-5">1</div>
+                    <h3 class="font-bold text-white text-xl mb-3">Choose</h3>
+                    <p class="text-white/40 text-sm">Select what you want to do:</p>
+                    <ul class="mt-4 space-y-2 text-sm text-white/60">
+                        <li>Send Money</li>
+                        <li>Buy Crypto</li>
+                        <li>Sell Crypto</li>
+                        <li class="text-white/40">Lending</li>
+                    </ul>
+                </div>
+
+                <div class="hidden md:flex items-center justify-center text-white/20 text-2xl">
+                    <i class="fas fa-arrow-right text-gold/40"></i>
+                </div>
+                <div class="md:hidden connector-line"></div>
+
+                <div class="step-card rounded-2xl p-8 text-center">
+                    <div class="step-number w-16 h-16 rounded-full text-gold text-2xl font-bold flex items-center justify-center mx-auto mb-5">2</div>
+                    <h3 class="font-bold text-white text-xl mb-3">Provide</h3>
+                    <p class="text-white/40 text-sm">Enter the necessary details:</p>
+                    <ul class="mt-4 space-y-2 text-sm text-white/60">
+                        <li>Amount</li>
+                        <li>Recipient / Wallet</li>
+                        <li>Bank details</li>
+                    </ul>
+                </div>
+
+                <div class="hidden md:flex items-center justify-center text-white/20 text-2xl">
+                    <i class="fas fa-arrow-right text-gold/40"></i>
+                </div>
+                <div class="md:hidden connector-line"></div>
+
+                <div class="step-card rounded-2xl p-8 text-center">
+                    <div class="step-number w-16 h-16 rounded-full text-gold text-2xl font-bold flex items-center justify-center mx-auto mb-5">3</div>
+                    <h3 class="font-bold text-white text-xl mb-3">Complete</h3>
+                    <p class="text-white/40 text-sm">Finish and track:</p>
+                    <ul class="mt-4 space-y-2 text-sm text-white/60">
+                        <li>Make payment</li>
+                        <li>Get reference code</li>
+                        <li>Track status</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#" class="btn-gold inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-semibold shadow-xl shadow-[#d4af37]/20 transition">
+                    <i class="fas fa-bolt"></i> Get Started
+                </a>
+                <p class="text-white/30 text-xs mt-4">
+                    <i class="fas fa-shield-alt text-gold/40"></i> No wallet balance needed. Simple, secure, seamless.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== TESTIMONIALS ====== -->
+    <section class="section-pad bg-[#f9faff]">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-3xl font-bold text-[#0b1a33]">What our customers <span class="gold-text">say</span></h2>
+            <div class="gold-underline"></div>
+        </div>
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+            <div class="testimonial-card p-6 rounded-2xl shadow-sm">
+                <p class="text-gray-700 italic">“Fast, secure, and reliable. FramelaPay has transformed how I send money globally.”</p>
+                <p class="font-bold mt-4">— Sarah T.</p>
+                <div class="flex gold-text text-xs mt-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+            <div class="testimonial-card p-6 rounded-2xl shadow-sm">
+                <p class="text-gray-700 italic">“Best rates and lightning‑fast delivery. Crypto trading has never been easier.”</p>
+                <p class="font-bold mt-4">— Daniel M.</p>
+                <div class="flex gold-text text-xs mt-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+            <div class="testimonial-card p-6 rounded-2xl shadow-sm">
+                <p class="text-gray-700 italic">“Secure and easy to use. I love the convenience of the platform.”</p>
+                <p class="font-bold mt-4">— Chinwe O.</p>
+                <div class="flex gold-text text-xs mt-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== CONTACT ====== -->
+    <section class="section-pad navy-bg text-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold">Contact <span class="gold-text">us</span></h2>
+            <div class="gold-underline"></div>
+            <div class="flex flex-col sm:flex-row justify-center gap-6 mt-8 text-lg">
+                <span><i class="fas fa-phone gold-text mr-3"></i> +234 706 609 9909</span>
+                <span><i class="fas fa-envelope gold-text mr-3"></i> contact.us@framelapay.com</span>
+            </div>
+            <p class="text-gray-300 text-sm mt-6">
+                <i class="fas fa-location-dot gold-text mr-2"></i> Lagos, Nigeria · Global Operations
+            </p>
+        </div>
+    </section>
+</main>
+
+<!-- ====== FOOTER ====== -->
+<footer class="bg-[#0b1a33] text-white/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="col-span-1 lg:col-span-1">
+                <!-- REPLACE THIS IMG SRC WITH YOUR ACTUAL LOGO: -->
+                <!-- <img src="{% static 'images/image-logo.png' %}" alt="FramelaPay Logo" class="logo-img" style="height:2.2rem;" /> -->
+                
+                <img src="image-logo.png" alt="FramelaPay Logo" class="logo-img" />
+                
+                <p class="text-sm text-white/40 max-w-xs leading-relaxed mt-4">
+                    Cross‑border money transfers made simple. Secure, fast, and built for the future of finance.
+                </p>
+                <div class="flex gap-4 mt-5">
+                    <a href="#" class="text-white/30 hover:text-[#d4af37] transition text-lg"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-white/30 hover:text-[#d4af37] transition text-lg"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-white/30 hover:text-[#d4af37] transition text-lg"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="text-white/30 hover:text-[#d4af37] transition text-lg"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white/30 hover:text-[#d4af37] transition text-lg"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-heading mb-4">Products</h4>
+                <ul class="footer-link-list space-y-2.5">
+                    <li><a href="#">Cross‑Border Transfers</a></li>
+                    <li><a href="#">Crypto Exchange</a></li>
+                    <li><a href="#">Lending</a></li>
+                    <li><a href="#">Multi‑Currency Wallet</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-heading mb-4">Company</h4>
+                <ul class="footer-link-list space-y-2.5">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-heading mb-4">Support</h4>
+                <ul class="footer-link-list space-y-2.5">
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/30">
+        <span>© 2026 FramelaPay. All rights reserved.</span>
+        <span class="flex items-center gap-4">
+            <a href="#" class="hover:text-white/60 transition">Privacy</a>
+            <a href="#" class="hover:text-white/60 transition">Terms</a>
+            <a href="#" class="hover:text-white/60 transition">Cookies</a>
+        </span>
+    </div>
+</footer>
+
+<script>
+    function toggleBankDetails(type) {
+        const element = document.getElementById(type + 'BankDetails');
+        if (element) {
+            element.classList.toggle('hidden');
+        }
+    }
+</script>
+
+</body>
+</html>
